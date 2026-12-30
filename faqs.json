@@ -1,0 +1,10 @@
+{
+  "greeting": "Hello! Welcome to Customer Support.",
+  "order": "Please check your order ID for order status.",
+  "payment": "Please check your payment details.",
+  "refund": "Refund will be processed according to the return policy.",
+  "return": "You can request a product return.",
+  "product": "Please check the product description for details.",
+  "thanks": "Thank you for contacting us!",
+  "bye": "Goodbye! Have a nice day!"
+}

@@ -1,0 +1,26 @@
+PRODUCT CATALOGUE
+
+1. Laptop
+Price: Rs. 45000
+Availability: Available
+Features: 8GB RAM, 512GB SSD
+
+2. Mobile
+Price: Rs. 15000
+Availability: Available
+Features: 6GB RAM, 128GB Storage
+
+3. Headphones
+Price: Rs. 1000
+Availability: Available
+Features: Wireless, Bluetooth
+
+4. Keyboard
+Price: Rs. 800
+Availability: Available
+Features: USB Keyboard
+
+5. Mouse
+Price: Rs. 500
+Availability: Available
+Features: Wireless Mouse

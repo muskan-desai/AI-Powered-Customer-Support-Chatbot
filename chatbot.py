@@ -1,6 +1,8 @@
 import streamlit as st
 import json
-from difflib import get_close_matches
+import re
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
 
 st.set_page_config(page_title="AI Customer Support Chatbot")
 
@@ -10,36 +12,39 @@ st.write("Welcome to Smart Shopping Store!")
 with open("faqs.json", "r") as file:
     faq = json.load(file)
 
-st.subheader("How can I help you?")
+questions = [
+    "How can I track my order?",
+    "How can I request a refund?",
+    "What payment methods are accepted?",
+    "How can I return a product?",
+    "Where can I find product details?"
+]
 
-question = st.text_input("Ask your question here:")
+answers = [
+    faq["order"],
+    faq["refund"],
+    faq["payment"],
+    faq["return"],
+    faq["product"]
+]
 
-if question:
-    question = question.lower().strip()
+user_question = st.text_input("Ask your question here:")
 
-    answer = None
+if user_question:
+    vectorizer = TfidfVectorizer()
+    vectors = vectorizer.fit_transform(questions + [user_question])
 
-    for key, value in faq.items():
-        if key in ["greeting", "order", "payment", "refund", "return", "product"]:
-            if key in question:
-                answer = value
-                break
+    similarity = cosine_similarity(
+        vectors[-1], vectors[:-1]
+    )
 
-    if answer is None:
-        answers = list(faq.values())
-        questions = list(faq.keys())
+    best_match = similarity.argmax()
+    score = similarity[0][best_match]
 
-        match = get_close_matches(
-            question, questions, n=1, cutoff=0.3
-        )
-
-        if match:
-            answer = faq[match[0]]
-
-    if answer:
-        st.success(answer)
+    if score > 0.15:
+        st.success(answers[best_match])
     else:
-        st.info("Sorry, please contact support@smartshopping.com for help.")
+        st.info("Sorry, please contact support@smartshopping.com")
 
 st.write("---")
 st.write("Customer Support: Monday to Saturday, 9 AM to 6 PM")

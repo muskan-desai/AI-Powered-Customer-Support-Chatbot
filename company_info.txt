@@ -1,0 +1,13 @@
+Company Name: Smart Shopping Store
+
+About Us:
+We are an online shopping company.
+
+Customer Support:
+We help customers with orders, payments, refunds and products.
+
+Working Hours:
+Monday to Saturday, 9 AM to 6 PM.
+
+Contact:
+support@smartshopping.com

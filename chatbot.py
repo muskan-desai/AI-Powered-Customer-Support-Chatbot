@@ -1,6 +1,6 @@
+
 import streamlit as st
 import json
-import re
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
@@ -15,6 +15,9 @@ with open("faqs.json", "r") as file:
 questions = [
     "How can I track my order?",
     "How can I request a refund?",
+    "I want my money back",
+    "I need a refund",
+    "Please return my money",
     "What payment methods are accepted?",
     "How can I return a product?",
     "Where can I find product details?"
@@ -22,6 +25,9 @@ questions = [
 
 answers = [
     faq["order"],
+    faq["refund"],
+    faq["refund"],
+    faq["refund"],
     faq["refund"],
     faq["payment"],
     faq["return"],
@@ -32,7 +38,9 @@ user_question = st.text_input("Ask your question here:")
 
 if user_question:
     vectorizer = TfidfVectorizer()
-    vectors = vectorizer.fit_transform(questions + [user_question])
+    vectors = vectorizer.fit_transform(
+        questions + [user_question]
+    )
 
     similarity = cosine_similarity(
         vectors[-1], vectors[:-1]
@@ -44,7 +52,10 @@ if user_question:
     if score > 0.15:
         st.success(answers[best_match])
     else:
-        st.info("Sorry, please contact support@smartshopping.com")
+        st.info(
+            "Sorry, please contact support@smartshopping.com"
+        )
 
 st.write("---")
 st.write("Customer Support: Monday to Saturday, 9 AM to 6 PM")
+

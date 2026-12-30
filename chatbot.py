@@ -1,27 +1,38 @@
-print("WELCOME TO CUSTOMER SUPPORT CHATBOT")
+import streamlit as st
+import json
 
-name = input("Enter your name: ")
-print("Hello", name)
+st.set_page_config(page_title="Customer Support Chatbot")
 
-print("1. Order Support")
-print("2. Payment Support")
-print("3. Return and Refund")
-print("4. Product Information")
-print("5. Exit")
+st.title("AI Customer Support Chatbot")
+st.write("Welcome to Smart Shopping Store!")
 
-while True:
-    choice = input("Enter your choice: ")
+with open("faqs.json") as f:
+    faq = json.load(f)
 
-    if choice == "1":
-        print("Please check your order status.")
-    elif choice == "2":
-        print("For payment issues, check your payment details.")
-    elif choice == "3":
-        print("You can request a return or refund.")
-    elif choice == "4":
-        print("Please check product details on our website.")
-    elif choice == "5":
-        print("Thank you for visiting!")
-        break
-    else:
-        print("Invalid choice. Try again.")
+st.write("How can I help you?")
+
+choice = st.selectbox(
+    "Select your question",
+    ["Greeting", "Order Support", "Payment Support",
+     "Return", "Refund", "Product Information"]
+)
+
+if choice == "Greeting":
+    st.success(faq["greeting"])
+
+elif choice == "Order Support":
+    st.info(faq["order"])
+
+elif choice == "Payment Support":
+    st.info(faq["payment"])
+
+elif choice == "Return":
+    st.info(faq["return"])
+
+elif choice == "Refund":
+    st.info(faq["refund"])
+
+elif choice == "Product Information":
+    st.info(faq["product"])
+
+st.write("Thank you for visiting!")
